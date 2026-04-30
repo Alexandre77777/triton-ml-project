@@ -2,6 +2,8 @@
 
 Полнофункциональный пример развёртывания ML-модели с использованием NVIDIA Triton Inference Server, FastAPI в качестве API-шлюза и стека мониторинга Prometheus + Grafana.
 
+Ссылка на материалы с занятий: https://colab.research.google.com/drive/1pSiIDSUiMMkNlO1gJJdzqNn_HMX2CQiy?usp=sharing
+
 ## 🎯 Преимущества архитектуры
 
 ### NVIDIA Triton Inference Server
