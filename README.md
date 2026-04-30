@@ -74,7 +74,7 @@ triton-ml-project/
 ## ⚡ Быстрый старт
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/Alexandre77777/triton-ml-project.git
 cd triton-ml-project
 docker-compose up -d
 ```
