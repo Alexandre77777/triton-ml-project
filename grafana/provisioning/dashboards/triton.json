@@ -1,0 +1,89 @@
+{
+  "title": "Triton Inference Server",
+  "uid": "triton-ml",
+  "refresh": "5s",
+  "time": {"from": "now-15m", "to": "now"},
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Запросы/сек",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"expr": "rate(nv_inference_request_success[1m])", "legendFormat": "Успешные"},
+        {"expr": "rate(nv_inference_request_failure[1m])", "legendFormat": "Ошибки"}
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "reqps"}
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Latency (мс)",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"expr": "rate(nv_inference_request_duration_us[1m]) / 1000", "legendFormat": "Среднее время"}
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "ms"}
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Всего инференсов",
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"expr": "nv_inference_count", "legendFormat": "count"}
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "short"}
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "В очереди",
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"expr": "nv_inference_pending_request_count", "legendFormat": "pending"}
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "short"}
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Успешных запросов",
+      "gridPos": {"h": 4, "w": 6, "x": 12, "y": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"expr": "nv_inference_request_success", "legendFormat": "success"}
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "short", "color": {"mode": "fixed", "fixedColor": "green"}}
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Ошибок",
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {"expr": "nv_inference_request_failure", "legendFormat": "failures"}
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "short", "color": {"mode": "fixed", "fixedColor": "red"}}
+      }
+    }
+  ]
+}
